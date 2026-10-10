@@ -25,17 +25,45 @@
 
 .toolbar-title-block {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   flex: 1 1 100%;
 }
 
 .toolbar-title-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  flex: 0 1 auto;
+  margin-left: auto;
+  min-width: min(100%, max-content);
+  max-width: 100%;
+}
+
+.toolbar-field {
+  display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.toolbar-field .field-label {
+  white-space: nowrap;
+}
+
+.toolbar-options-toggle {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .toolbar-theme-select {
@@ -50,6 +78,8 @@
 
 .toolbar-title {
   margin: 0;
+  flex: 0 1 auto;
+  min-width: 0;
   font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   line-height: 1.15;
   white-space: normal;
@@ -245,13 +275,15 @@
 
 .room-list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin-top: 0;
+  min-width: 0;
 }
 
 .room-table-wrap {
   margin-top: 0;
+  min-width: 0;
   overflow-x: auto;
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -488,6 +520,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
   padding: 16px;
   border-radius: 18px;
   border: 1px solid var(--line);
@@ -525,6 +559,8 @@
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .room-card-heading {
@@ -646,6 +682,8 @@
 
 .tag-list {
   max-height: 52px;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -658,6 +696,7 @@
   color: var(--primary);
   font-size: 0.72rem;
   font-weight: 700;
+  min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -745,6 +784,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 
 .member-chip {
@@ -752,6 +792,7 @@
   justify-content: space-between;
   gap: 10px;
   align-items: center;
+  min-width: 0;
   min-height: 56px;
   padding: 8px 10px;
   border-radius: 14px;
@@ -971,6 +1012,35 @@
     padding: 12px 14px 10px;
     margin-bottom: 12px;
   }
+
+  .toolbar-options-toggle {
+    display: inline-flex;
+  }
+
+  .toolbar-title {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-title-actions {
+    flex: 1 0 100%;
+    margin-left: 0;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .toolbar:not(.is-options-open) .toolbar-title-actions,
+  .toolbar:not(.is-options-open) .toolbar-filters,
+  .toolbar:not(.is-options-open) .toolbar-refresh,
+  .toolbar:not(.is-options-open) .toolbar-meta-wide,
+  .toolbar:not(.is-options-open) .toolbar-notify-wide,
+  .toolbar:not(.is-options-open) .toolbar-extra-panel {
+    display: none;
+  }
+
+  .toolbar:not(.is-options-open) {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 }
 
 @media (min-width: 769px) and (min-height: 481px) {
@@ -1047,15 +1117,6 @@
 @media (max-width: 640px) {
   .app-shell {
     padding: 0 12px 12px;
-  }
-
-  .toolbar-title-block {
-    align-items: flex-start;
-  }
-
-  .toolbar-title-actions {
-    width: 100%;
-    justify-content: flex-start;
   }
 
   .toolbar-viewmode-select,

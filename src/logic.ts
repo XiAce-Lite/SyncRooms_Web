@@ -23,6 +23,7 @@ export const FILTERS_STORAGE_KEY = 'syncrooms-web:filters';
 export const REFRESH_INTERVAL_STORAGE_KEY = 'syncrooms-web:refresh-interval';
 export const THEME_STORAGE_KEY = 'syncrooms-web:theme';
 export const VIEW_MODE_STORAGE_KEY = 'syncrooms-web:view-mode';
+export const TOOLBAR_OPTIONS_OPEN_STORAGE_KEY = 'syncrooms-web:toolbar-options-open-v2';
 export const LIST_COLUMN_WIDTHS_STORAGE_KEY = 'syncrooms-web:list-column-widths';
 
 export const DEFAULT_FAVORITES: FavoriteSetting[] = [];
@@ -427,6 +428,22 @@ export function saveViewModeSetting(viewMode: RoomViewMode) {
   }
 
   window.localStorage.setItem(VIEW_MODE_STORAGE_KEY, viewMode);
+}
+
+export function loadToolbarOptionsOpen(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  return window.localStorage.getItem(TOOLBAR_OPTIONS_OPEN_STORAGE_KEY) === '1';
+}
+
+export function saveToolbarOptionsOpen(open: boolean) {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  window.localStorage.setItem(TOOLBAR_OPTIONS_OPEN_STORAGE_KEY, open ? '1' : '0');
 }
 
 function normalizeListColumnWidth(value: unknown, fallback: number) {

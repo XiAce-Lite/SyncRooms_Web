@@ -1,5 +1,11 @@
-import { useState } from 'react';
-import { REFRESH_INTERVAL_OPTIONS, THEME_OPTIONS, VIEW_MODE_OPTIONS } from '../logic';
+import { useEffect, useState } from 'react';
+import {
+  REFRESH_INTERVAL_OPTIONS,
+  THEME_OPTIONS,
+  VIEW_MODE_OPTIONS,
+  loadToolbarOptionsOpen,
+  saveToolbarOptionsOpen,
+} from '../logic';
 import type {
   RefreshIntervalOption,
   RoomFilters,
@@ -126,6 +132,11 @@ export function Toolbar({
   onViewModeChange,
 }: ToolbarProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isOptionsOpen, setIsOptionsOpen] = useState(() => loadToolbarOptionsOpen());
+
+  useEffect(() => {
+    saveToolbarOptionsOpen(isOptionsOpen);
+  }, [isOptionsOpen]);
 
   const notificationLabel = !notificationSupported
     ? '通知非対応'
@@ -154,47 +165,64 @@ export function Toolbar({
   };
 
   return (
-    <section className={`toolbar ${isExpanded ? 'is-toolbar-expanded' : ''}`}>
+    <section
+      className={`toolbar ${isExpanded ? 'is-toolbar-expanded' : ''} ${
+        isOptionsOpen ? 'is-options-open' : ''
+      }`}
+    >
       <div className="toolbar-grid">
         <div className="toolbar-title-block">
           <h1 className="toolbar-title">{title}</h1>
-          <div className="toolbar-title-actions">
-            <label className="field-label" htmlFor="viewMode">
-              表示形式
-            </label>
-            <select
-              id="viewMode"
-              className="toolbar-viewmode-select"
-              value={viewMode}
-              onChange={(event) => onViewModeChange(event.target.value as RoomViewMode)}
-              aria-label="表示形式"
-            >
-              {VIEW_MODE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <label className="field-label" htmlFor="themeMode">
-              表示テーマ
-            </label>
-            <select
-              id="themeMode"
-              className="toolbar-theme-select"
-              value={theme}
-              onChange={(event) => onThemeChange(event.target.value as ThemeMode)}
-              aria-label="表示テーマ"
-            >
-              {THEME_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+          <button
+            type="button"
+            className="btn btn-secondary toolbar-options-toggle"
+            onClick={() => setIsOptionsOpen((prev) => !prev)}
+            aria-expanded={isOptionsOpen}
+            aria-controls="toolbar-title-actions toolbar-filters toolbar-refresh toolbar-meta-wide toolbar-extra-panel"
+          >
+            {isOptionsOpen ? 'オプションを閉じる ▲' : 'オプションを表示 ▼'}
+          </button>
+          <div id="toolbar-title-actions" className="toolbar-title-actions">
+            <div className="toolbar-field">
+              <label className="field-label" htmlFor="viewMode">
+                表示形式
+              </label>
+              <select
+                id="viewMode"
+                className="toolbar-viewmode-select"
+                value={viewMode}
+                onChange={(event) => onViewModeChange(event.target.value as RoomViewMode)}
+                aria-label="表示形式"
+              >
+                {VIEW_MODE_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="toolbar-field">
+              <label className="field-label" htmlFor="themeMode">
+                表示テーマ
+              </label>
+              <select
+                id="themeMode"
+                className="toolbar-theme-select"
+                value={theme}
+                onChange={(event) => onThemeChange(event.target.value as ThemeMode)}
+                aria-label="表示テーマ"
+              >
+                {THEME_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
-        <div className="toolbar-section toolbar-filters">
+        <div id="toolbar-filters" className="toolbar-section toolbar-filters">
           <span className="field-label">表示フィルタ</span>
           <div className="check-grid">
             <label>
@@ -240,7 +268,7 @@ export function Toolbar({
           </div>
         </div>
 
-        <div className="toolbar-section toolbar-refresh">
+        <div id="toolbar-refresh" className="toolbar-section toolbar-refresh">
           <label className="field-label" htmlFor="refreshInterval">
             自動更新
           </label>
@@ -284,7 +312,7 @@ export function Toolbar({
         </div>
       </div>
 
-      <div className="toolbar-meta-wide">
+      <div id="toolbar-meta-wide" className="toolbar-meta-wide">
         <ToolbarMeta {...metaProps} />
       </div>
 
